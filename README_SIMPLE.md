@@ -1,6 +1,6 @@
 # GPU Analytics Engine, explained simply
 
-This is the plain-language version of the [main README](README.md). It needs no computer science background. Every number here comes from the main README.
+This is the plain-language version of the [main README](README.md)
 
 ## What this project is
 
