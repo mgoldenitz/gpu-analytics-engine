@@ -95,7 +95,7 @@ The full test list is in [docs/engine.md](docs/engine.md).
 
 Data sizes, first-call times and known noise are in [docs/benchmarks.md](docs/benchmarks.md).
 
-## Limits
+## Limitations
 
 - Keys and values are int32 only. Other types need new kernels.
 - Scan positions are int32, so one call can take at most 2^31 - 1 rows.
