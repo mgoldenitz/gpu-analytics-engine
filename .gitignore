@@ -11,3 +11,7 @@ __pycache__/
 *.ncu-rep
 *.sqlite
 *.ncu-repz
+
+# Circuit Board film project (frames and renders)
+gpu-circuit/
+/narration-*.mp3
