@@ -52,7 +52,7 @@ The last line must be `ERROR SUMMARY: 0 errors`.
 
 For kernels with `__syncthreads()`, also run `--tool racecheck` and `--tool synccheck` with the same command. racecheck does not find races between shared atomics and plain shared reads (removing a barrier gave 0 hazards but wrong counts), so the pandas tests are the real check.
 
-TPC-H data comes from DuckDB: `CALL dbgen(sf=1)` (about 6M lineitem rows). Load only the columns a query needs. The SF0.01, SF1 and SF10 databases are at C:\data\gpu-analytics-engine	pch\sf*.duckdb. In the venv's DuckDB, relations have no fetchone(): use con.execute(sql).fetchall() or .df().
+TPC-H data comes from DuckDB: `CALL dbgen(sf=1)` (about 6M lineitem rows). Load only the columns a query needs. The SF0.01, SF1 and SF10 databases are at C:\data\gpu-analytics-engine\tpch\sf*.duckdb. In the venv's DuckDB, relations have no fetchone(): use con.execute(sql).fetchall() or .df().
 
 ## End of session
 
