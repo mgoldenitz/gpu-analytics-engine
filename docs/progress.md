@@ -51,6 +51,9 @@
 - nsys SF10 H2D: 22.672 ms for 599.9 MB (`q1_v3`) against 42.821 ms for 1,139.7 MB (`q1_v2`), both about 26.5 GB/s.
 - ncu on `q1_v3`: 4.46 ms, DRAM 136.03 GB/s, Compute (SM) 83.06%. Limit now: SM compute.
 
+- 2026-11-29: DuckDB Q1 on SF10 (59,986,052 rows) gives 4 groups, 59,142,609 rows in total, one cold run 1,034 ms (not a benchmark). Short film "The copy decides" made in `gpu-circuit/` (local only, numbers from README).
+- /reflect: CLAUDE.md gives the TPC-H database paths and the DuckDB fetch call.
+
 ## Next
 
 - Frozen at v1.2.0. No new features. Reset the clocks after work: `nvidia-smi -rgc` and `nvidia-smi -rmc`.

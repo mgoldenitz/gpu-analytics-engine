@@ -37,6 +37,7 @@ All numbers are from the locked CSVs (SM 945 MHz, memory 12001 MHz), unless a li
 - `q1_v2` occupancy is 33%, limited by 96 registers. ncu says the kernel is latency bound now.
 - `q1_v3` uses 128 registers and 776 bytes of local memory per thread (launch bounds). Occupancy 26.94% achieved, 33.33% theoretical. ncu says Compute (SM) is 83.06%, so more bytes saved would not help much now.
 - ncu changes the clocks unless `--clock-control none` is set. Its default base clock gave 1.44 GHz (superseded run in docs/profiling.md).
+- The film's voice says 4.9x; the end card and README say 4.89x (rounding, same result).
 
 ## Limits
 
