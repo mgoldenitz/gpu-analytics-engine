@@ -6,6 +6,10 @@ Hand-written CUDA filter, hash group-by and TPC-H Q1 kernels in CuPy RawKernel, 
 
 Status: frozen on 2026-11-28, v1.2.0. No new features.
 
+Film: [The copy decides](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/gpu-circuit.mp4) (MP4, 57 MB), a short narrated film about this project.
+
+[![Poster of the film The copy decides](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/poster.jpg)](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/gpu-circuit.mp4)
+
 - TPC-H Q1, SF10 (59,986,052 rows), all engines on the same narrow columns: 27.3 ms on the GPU end to end (pinned, `q1_v3`), against 133.6 ms for Polars and 209.6 ms for DuckDB.
 - Group-by, 100M rows, 1M groups: 129.2 ms on the GPU (block strategy, pinned), against 1,102.6 ms for Polars.
 - Filter, 100M rows, 10% selectivity: Polars wins. It takes 15.5 ms. The GPU takes 42.6 ms end to end (pinned), and its kernels alone take 21.6 ms.
