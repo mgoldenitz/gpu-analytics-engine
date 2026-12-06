@@ -6,7 +6,7 @@ Hand-written CUDA filter, hash group-by and TPC-H Q1 kernels in CuPy RawKernel, 
 
 Status: frozen on 2026-11-28, v1.2.0. No new features.
 
-Film: [The copy decides](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/gpu-circuit.mp4) (MP4, 57 MB), a short narrated film about this project.
+Film: [The copy decides](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/gpu-circuit.mp4) (MP4, 59 MB, CC BY 4.0), a short narrated film about this project.
 
 [![Poster of the film The copy decides](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/poster.jpg)](https://github.com/mgoldenitz/gpu-analytics-engine/releases/download/film-v1/gpu-circuit.mp4)
 
