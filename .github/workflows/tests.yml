@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # GitHub runners have no NVIDIA GPU, so CuPy and the GPU tests are not installed or run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install CPU-only dependencies (same pins as requirements.txt, no CuPy)
+        run: python -m pip install numpy==2.5.5 duckdb==2.0.1 pytest==9.2.0 ruff==0.17.6
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest

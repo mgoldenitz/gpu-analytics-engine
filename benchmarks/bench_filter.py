@@ -111,11 +111,12 @@ def bench_size(n, rows, skipped):
                 continue
             check(name, cp.asnumpy(f(xd, t)), expected)
             check(name + " pinned", to_host_pinned(f(cp.asarray(x_pin), t), out_pin), expected)
-            rows.append((name, n, pct, "kernel_only", gpu_ms(lambda: f(xd, t))))
+            # The lambdas run inside this loop; the del below comes after it. Pyflakes cannot see that.
+            rows.append((name, n, pct, "kernel_only", gpu_ms(lambda: f(xd, t))))  # noqa: F821
             rows.append((name, n, pct, "e2e_pageable",
                          gpu_ms(lambda: cp.asnumpy(f(cp.asarray(x), t)))))
             rows.append((name, n, pct, "e2e_pinned",
-                         gpu_ms(lambda: to_host_pinned(f(cp.asarray(x_pin), t), out_pin))))
+                         gpu_ms(lambda: to_host_pinned(f(cp.asarray(x_pin), t), out_pin))))  # noqa: F821
         print(f"n={n:,} sel={pct}% done", flush=True)
     del xd, x_pin, out_pin
     cp.get_default_memory_pool().free_all_blocks()
