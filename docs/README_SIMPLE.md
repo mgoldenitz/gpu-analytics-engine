@@ -75,7 +75,7 @@ Every timed run goes through the same steps, from the checks before it starts to
 <img src="figures/benchmark_pipeline.svg" alt="Benchmark steps: checks before the run, graphics card speed locked at 945 MHz, input data, runs on the CPU tools and the graphics card, answer checked against pandas or DuckDB, middle time of the runs, speed check for each run, results file, charts">
 
 - Every answer is checked against a trusted answer (from pandas or DuckDB) before its time counts. A fast wrong answer is thrown out.
-- 200 automated tests check the programs, including awkward cases like empty results or row counts that don't divide evenly.
+- 205 automated tests check the programs, including awkward cases like empty results or row counts that don't divide evenly.
 - NVIDIA's compute-sanitizer tool checked the programs for memory mistakes and found 0 errors.
 - Every time is the middle value of 10 runs, after 3 warm-up runs.
 - The other tools got the same smaller 10-byte rows as version 3, so the race was fair.
