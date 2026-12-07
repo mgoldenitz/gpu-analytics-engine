@@ -1,6 +1,6 @@
 # GPU Analytics Engine, explained simply
 
-This is the plain-language version of the [main README](README.md)
+This is the plain-language version of the [main README](../README.md)
 
 ## What this project is
 
@@ -16,7 +16,7 @@ There is a catch. The graphics card has its own memory, separate from the comput
 
 On this laptop, that copy runs at about 26.5 GB per second. For many jobs, the copy takes longer than the work itself. That one fact explains most of the results below.
 
-<img src="docs/figures/system_overview.svg" alt="The path every question takes: data in the computer's memory, copy to the graphics card, the work on the graphics card, copy back, answer">
+<img src="figures/system_overview.svg" alt="The path every question takes: data in the computer's memory, copy to the graphics card, the work on the graphics card, copy back, answer">
 
 ## The three jobs
 
@@ -44,19 +44,19 @@ The charts below show the same results. The time axes are log scales: each grid 
 
 The business report, at two sizes. Shorter bars are faster. "Kernel only" leaves out the copy; "end to end" includes it.
 
-![TPC-H Q1 time for each tool at 6 million and 60 million rows. The graphics card takes 27.3 ms end to end at 60 million rows, Polars 133.6 ms, DuckDB 209.6 ms and pandas 3,556.6 ms](docs/figures/tpch_q1.png)
+![TPC-H Q1 time for each tool at 6 million and 60 million rows. The graphics card takes 27.3 ms end to end at 60 million rows, Polars 133.6 ms, DuckDB 209.6 ms and pandas 3,556.6 ms](figures/tpch_q1.png)
 
 The group-by, from 10 to 1 million categories. The two green lines are two versions of my graphics card program. Both stay below every other tool.
 
-![Group-by time for 100 million rows as the number of categories grows from 10 to 1 million. The graphics card lines stay below pandas, Polars and DuckDB](docs/figures/groupby_by_groups.png)
+![Group-by time for 100 million rows as the number of categories grows from 10 to 1 million. The graphics card lines stay below pandas, Polars and DuckDB](figures/groupby_by_groups.png)
 
 The filter, from 1 million to 200 million rows. From 10 million rows on, Polars (the orange dashed line) sits below both green lines, so it finishes first.
 
-![Filter time as the table grows from 1 million to 200 million rows. Polars is fastest from 10 million rows](docs/figures/filter_crossover.png)
+![Filter time as the table grows from 1 million to 200 million rows. Polars is fastest from 10 million rows](figures/filter_crossover.png)
 
 Where the filter time goes on the graphics card at 100 million rows. Green is the work itself and grey is the copy.
 
-![Filter at 100 million rows: 21.6 ms of work on the graphics card, 42.6 ms end to end with pinned memory and 66.0 ms with pageable memory](docs/figures/filter_time_split.png)
+![Filter at 100 million rows: 21.6 ms of work on the graphics card, 42.6 ms end to end with pinned memory and 66.0 ms with pageable memory](figures/filter_time_split.png)
 
 ## How the report got 4 times faster
 
@@ -66,13 +66,13 @@ I wrote the report program three times. Each time, I used NVIDIA's measuring too
 2. Version 2 took 54.3 ms. Each worker now keeps its own private tally and only combines it with the others at the very end. The waiting dropped from 296.8 million times to 9,994.
 3. Version 3 took 27.3 ms. Now the copy was the slow part, so I made each row smaller. A discount can only be 0 to 10, so it doesn't need a big box to store it. Each row went from 19 bytes to 10, which halved the copy, and each worker now picks up 4 rows at a time instead of 1.
 
-![The three versions of the report program](docs/figures/q1_kernel_story.svg)
+![The three versions of the report program](figures/q1_kernel_story.svg)
 
 ## How I know the numbers are right
 
 Every timed run goes through the same steps, from the checks before it starts to the final chart:
 
-<img src="docs/figures/benchmark_pipeline.svg" alt="Benchmark steps: checks before the run, graphics card speed locked at 945 MHz, input data, runs on the CPU tools and the graphics card, answer checked against pandas or DuckDB, middle time of the runs, speed check for each run, results file, charts">
+<img src="figures/benchmark_pipeline.svg" alt="Benchmark steps: checks before the run, graphics card speed locked at 945 MHz, input data, runs on the CPU tools and the graphics card, answer checked against pandas or DuckDB, middle time of the runs, speed check for each run, results file, charts">
 
 - Every answer is checked against a trusted answer (from pandas or DuckDB) before its time counts. A fast wrong answer is thrown out.
 - 200 automated tests check the programs, including awkward cases like empty results or row counts that don't divide evenly.
@@ -86,7 +86,7 @@ Every timed run goes through the same steps, from the checks before it starts to
 - Everything was measured on one laptop. A desktop or server graphics card would give different numbers.
 - The data was prepared in advance (turned into whole numbers), and that preparation is not timed for any tool.
 - The programs only handle whole numbers.
-- Some small questions are still open, such as why the copy to the graphics card ran 16% slower for the group-by than for the filter. They are listed in [docs/known-issues.md](docs/known-issues.md).
+- Some small questions are still open, such as why the copy to the graphics card ran 16% slower for the group-by than for the filter. They are listed in [docs/known-issues.md](known-issues.md).
 - The project is finished (version 1.2.0, 2026-11-28). No new features are planned.
 
 ## Words used here
@@ -105,4 +105,4 @@ Every timed run goes through the same steps, from the checks before it starts to
 
 Python, CUDA (through CuPy), NVIDIA Nsight Systems and Nsight Compute, compute-sanitizer, pytest, pandas, Polars, DuckDB and matplotlib.
 
-For the full method, every measurement and the code, see the [main README](README.md).
+For the full method, every measurement and the code, see the [main README](../README.md).

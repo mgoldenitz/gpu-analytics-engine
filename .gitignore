@@ -5,13 +5,31 @@ __pycache__/
 .claude/worktrees/
 .claude/settings.local.json
 .impeccable/
+.codex/
+.vscode/
+graphify-out/
+
+# Caches from test and lint runs
+.pytest_cache/
+.ruff_cache/
+
+# Raw data and local databases (benchmark data lives in C:\data\gpu-analytics-engine)
+data/
+raw/
+*.db
+*.duckdb
+*.sqlite
 
 # Nsight profiles (kept in C:\data\gpu-analytics-engine\profiles)
 *.nsys-rep
 *.ncu-rep
-*.sqlite
 *.ncu-repz
+
+# Generated media
+*.mp4
+*.mov
+*.webm
+*.mp3
 
 # Circuit Board film project (frames and renders)
 gpu-circuit/
-/narration-*.mp3
