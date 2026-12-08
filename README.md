@@ -36,9 +36,9 @@ All GPU times were measured with the SM clock locked at 945 MHz. The lock makes 
 
 Q1 filters lineitem on the ship date, groups by (returnflag, linestatus), and computes 4 sums, 3 averages and a count. The group id has only 6 possible values, so all Q1 kernels keep 36 sums (6 groups x 6 aggregates), indexed directly by group id, with no hash table. There are three kernels, and each one removes the limit that Nsight Compute found in the one before. The full steps are in [docs/q1.md](docs/q1.md).
 
-`q1_v1` does the filter and the group-by in one fused kernel, with shared atomic adds and one global atomic add per block. At SF10 it takes 66.2 ms with kernel only and 109.1 ms end to end (pinned). It ran 296,781,817 shared atomic instructions and used 4.90% of the peak DRAM bandwidth, so the shared atomics were the limit.
+`q1_v1` does the filter and the group-by in one fused kernel, with shared atomic adds and one global atomic add per block. At SF10 it takes 66.2 ms with kernel only and 109.1 ms end to end (pinned). It ran 296,781,817 shared atomic instructions and read DRAM at 17.39 GB/s, about 4.5% of the 383.7 GB/s peak, so the shared atomics were the limit.
 
-`q1_v2` keeps each thread's 36 totals in registers and adds them across each warp with `__shfl_down_sync`, so it runs 9,994 shared atomic instructions. At SF10 it takes 11.4 ms with kernel only and 54.3 ms end to end, against 148.3 ms for Polars.
+`q1_v2` keeps each thread's 36 totals in registers and adds them across each warp with `__shfl_down_sync`, so it runs 9,994 shared atomic instructions. At SF10 it takes 11.4 ms with kernel only and 54.3 ms end to end, against 148.3 ms for Polars on wide columns.
 
 `q1_v3` reads narrow columns, 10 bytes per row instead of 19, with 4-row vector loads. At SF10 it takes 4.7 ms with kernel only and 27.3 ms end to end. On the same narrow columns, Polars takes 133.6 ms, DuckDB 209.6 ms and pandas 3,556.6 ms, so `q1_v3` is 4.89x faster than Polars. At SF1 it takes 2.9 ms against 16.4 ms (5.68x).
 
@@ -120,7 +120,7 @@ The caller must give `expected_groups`. A value that is too low raises an error,
 
 Q1: the group ids are fixed to the 6 TPC-H (returnflag, linestatus) pairs, and the largest int64 sum is at 0.737 of 2^63 at SF10. A bigger scale factor needs wider sums. The narrow ship date (uint16 days since 1992-01-02) and int32 price fit TPC-H data at any scale factor, because dbgen keeps the same ranges. `narrow()` raises an error if a value does not fit.
 
-Nsight Compute reports the DRAM clock as 8.99 GHz in session 1 (stock clocks) and 11.99 GHz under the lock. The DRAM % of peak uses that clock, so the DRAM % values of the two sessions are not directly comparable.
+Nsight Compute reports the DRAM clock as 8.99 GHz in session 1 (stock clocks) and 11.99 GHz for the v1 run under the lock, and 8.99 GHz for the v2 and v3 runs under the lock. The DRAM % of peak uses that clock, so the DRAM % values of the two sessions are not directly comparable.
 
 The times are at a locked 945 MHz SM clock, which is slower than stock. This is a laptop GPU. A desktop card or a data-center GPU may give different crossover points.
 

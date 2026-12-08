@@ -14,7 +14,7 @@ A CPU has a small number of strong workers. A GPU has thousands of simpler worke
 
 There is a catch. The graphics card has its own memory, separate from the computer's main memory. Before it can do anything, the data has to be copied over to it, and the answer has to be copied back. Think of a very fast kitchen in another building: the cooking is quick, but every ingredient has to be driven over first.
 
-On this laptop, that copy runs at about 26.5 GB per second. For many jobs, the copy takes longer than the work itself. That one fact explains most of the results below.
+On this laptop, that copy runs at about 26.5 GB per second for the filter and Q1. For the group-by it ran at about 22 GB per second. For many jobs, the copy takes longer than the work itself. That one fact explains most of the results below.
 
 <img src="figures/system_overview.svg" alt="The path every question takes: data in the computer's memory, copy to the graphics card, the work on the graphics card, copy back, answer">
 
@@ -46,9 +46,9 @@ The business report, at two sizes. Shorter bars are faster. "Kernel only" leaves
 
 ![TPC-H Q1 time for each tool at 6 million and 60 million rows. The graphics card takes 27.3 ms end to end at 60 million rows, Polars 133.6 ms, DuckDB 209.6 ms and pandas 3,556.6 ms](figures/tpch_q1.png)
 
-The group-by, from 10 to 1 million categories. The two green lines are two versions of my graphics card program. Both stay below every other tool.
+The group-by, from 10 to 1 million categories. The two green lines are two versions of my graphics card program. The block version stays below every other tool. The global version loses to Polars and DuckDB at 10 groups.
 
-![Group-by time for 100 million rows as the number of categories grows from 10 to 1 million. The graphics card lines stay below pandas, Polars and DuckDB](figures/groupby_by_groups.png)
+![Group-by time for 100 million rows as the number of categories grows from 10 to 1 million. The block line stays below pandas, Polars and DuckDB at every group count. The global line does not, at 10 groups](figures/groupby_by_groups.png)
 
 The filter, from 1 million to 200 million rows. From 10 million rows on, Polars (the orange dashed line) sits below both green lines, so it finishes first.
 

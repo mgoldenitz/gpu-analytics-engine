@@ -1,5 +1,7 @@
 # Progress
 
+Dated log. Newer numbers replace older ones; README and benchmarks.md hold the current results.
+
 ## Done
 
 - 2026-11-25: project setup, `check_gpu.py` prints RTX 5060 Laptop GPU, sm_120, True.
@@ -39,7 +41,7 @@
 - 2026-11-27: TPC-H Q1. `benchmarks/tpch_data.py` (dbgen SF0.01, SF1, SF10 in C:\data, encoding, DuckDB reference), `engine/q1.py` (fused `q1_block`, no hash table), `bench_q1.py`, `plot_q1.py`, `profile_q1.py`. 171 tests pass. Q1 sanitizers: memcheck 0 errors, racecheck 0 hazards, synccheck 0 errors.
 - 2026-11-27: SM clock locked at 945 MHz and memory at 12001 MHz. Soak 1090 samples, 0 off. All three sweeps rerun locked; 13 filter cells rerun, 3 still off.
 - Q1 e2e pinned beats Polars: SF1 11.6 against 19.3 ms (1.66x), SF10 109.3 against 141.3 ms (1.29x).
-- Profiling session 2 (Q1 under the lock): DRAM 4.90%, L1/TEX 81.67%. The bottleneck is shared atomics, not bytes.
+- Profiling session 2 (Q1 under the lock): DRAM 17.39 GB/s, about 4.5% of the 383.7 GB/s peak, L1/TEX 81.67%. The bottleneck is shared atomics, not bytes.
 - 2026-11-27: README rewritten with the locked numbers and the lock statement. Status: frozen on 2026-11-27, tag v1.0.0.
 
 - 2026-11-28: v1.1.0, Q1 kernel fix. `q1_v2` (register totals, warp shuffle, one shared add per warp). 179 tests pass. memcheck (full suite) 0 errors; racecheck 0 hazards and synccheck 0 errors on the Q1 tests.

@@ -5,9 +5,9 @@ All numbers are from the locked CSVs (SM 945 MHz, memory 12001 MHz), unless a li
 ## Results
 
 - Filter: no crossover against Polars at 10%. GPU pinned wins only at 1M rows (0.533 against 0.848 ms). At 1% Polars wins at every size. At 100M and 1% the copies (40.2 - 20.8 = 19.4 ms) cost more than the whole Polars filter (10.7 ms).
-- Pageable end to end never beats Polars. At 100M and 10%, the copies are 67% of the pageable time (66.0 ms total, 21.6 ms kernel).
+- Pageable end to end beats Polars only at 1M rows (0.681 ms against 0.848 ms). At 10M rows and above it never does. At 100M and 10%, the copies are 67% of the pageable time (66.0 ms total, 21.6 ms kernel).
 - Group-by `global` at 10 groups: all threads atomicAdd to a few slots (159.4 ms kernel_only at 100M). `block` gives 27.0 ms.
-- Group-by `block` at 1M uniform groups: most rows miss the shared table, so it is 4% slower than `global` (98.0 against 94.1 ms). The 2M-slot table (32 MB) is about the L2 size, so the atomics go to DRAM.
+- Group-by `block` at 1M uniform groups: most rows miss the shared table, so it is 4% slower than `global` (98.0 against 94.1 ms). The 2M-slot table (about 48 MiB, 24 bytes per slot) does not fit in L2, so the atomics go to DRAM.
 - The locked times are slower than stock. Example: block at 10 groups, 27.0 ms locked against 12.4 ms at stock.
 - Filling the pinned buffer takes 21.2 ms at 100M rows (stock-clock run, outside the CSV). The pinned times leave it out.
 
@@ -22,7 +22,7 @@ All numbers are from the locked CSVs (SM 945 MHz, memory 12001 MHz), unless a li
 - Some gate outputs (free RAM, power overlay, CPU use) were not saved to a file.
 - The gate for the Q1 ncu run was checked after the run. One sample showed sqlservr at 5.21% CPU, above the 5% limit. ncu counts are not timing, so the run stays.
 - The v1.1.0 Q1 rerun: Windows logged a power source change at 02:33:04 and 02:33:09 (about 5 s on battery), during the CPU-use check of the gate. The power check at 02:33:27 showed AC, and the timed runs were 02:33:28 to 02:33:47, so no run overlapped. Clock log: 8 windows, 0 off lock; 2 windows had no samples after the 1 s skip.
-- Q1 H2D at SF10 (nsys, v1.2.0, under the lock): 42.821 ms for 1,139.7 MB (`q1_v2` wide), 22.672 ms for 599.9 MB (`q1_v3` narrow), both about 26.5 GB/s.
+- Q1 H2D at SF10 (nsys, v1.2.0, under the lock): 42.821 ms for 1,139.7 MB (`q1_v2` wide), 22.672 ms for 599.9 MB (`q1_v3` narrow). The wide copy ran at 26.6 GB/s and the narrow copy at 26.5 GB/s.
 - The v1.2.0 sweep gave `q1_v2` SF10 e2e pinned 54.336 ms, against 64.675 ms in v1.1.0. The kernel did not change (11.377 against 11.380 ms), so the copy changed. Cause not measured.
 - `q1_v2` SF10 e2e pinned was 64.7 ms in v1.1.0 and 53.9 to 57.8 ms on 2026-11-28 (3 runs under the lock, 03:27 to 03:36). H2D was 42.5 to 46.4 ms, and the PCIe link read gen5 x8 in every sample. Cause not measured.
 - v1.2.0 sweep: 12 windows, 0 off lock; 3 windows had no samples after the 1 s skip.

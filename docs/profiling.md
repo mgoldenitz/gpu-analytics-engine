@@ -27,7 +27,7 @@ process 2.2% of the CPU.
 - The DRAM clock that ncu reports is not the same in every report: 8.99 GHz in 4 reports and
   11.99 GHz in 6. So each DRAM % is against the peak at that kernel's own clock
   (`dram_peak_gb_s` = ncu's `dram__bytes.sum.peak_sustained`, 32 byte per cycle, times the DRAM
-  clock in the same report: 287.8 or 383.7 GB/s).
+  clock in the same report: 287.7 or 383.7 GB/s).
 
 ## Nsight Systems: one iteration per case (median of 3)
 
@@ -194,13 +194,13 @@ Nsight Systems, per iteration:
 - 1 kernel launch (q1_block), 1 memset (the output fill), 6 H2D copies (1139.7 MB in total),
   1 D2H copy of 288 bytes. No hash table and no compaction kernels.
 - q1_block 65.917 ms (median). H2D 42.85 ms on average (26.6 GB/s); NVTX "q1 H2D" median 43.13 ms.
-- Iteration about 109.6 ms, against 109.342 ms e2e_pinned in `tpch_q1.csv`.
+- Iteration about 109.6 ms, against 109.116 ms e2e_pinned in `tpch_q1.csv`.
 
 Nsight Compute, q1_block (iter1, `--launch-skip 3`, `--clock-control none` so the 945 MHz lock
 stays; ncu reports SM frequency 945.00 MHz):
 
 - Duration 65.87 ms (nsys 65.917 ms), so at this clock ncu and nsys agree.
-- DRAM 4.90% of peak: 17.39 GB/s of 383.7 GB/s (32 byte per cycle at the reported 11.99 GHz DRAM
+- DRAM 17.39 GB/s, about 4.5% of the 383.7 GB/s peak (32 byte per cycle at the reported 11.99 GHz DRAM
   clock). 1.145 GB read, about 19 bytes per row.
 - L1/TEX 81.67%, Compute (SM) 74.73%, L2 2.44%.
 - 296,781,817 shared atomic instructions; 102,522 L2 reduction sectors (the one flush per block).
